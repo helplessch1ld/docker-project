@@ -1,0 +1,36 @@
+﻿services:
+  proxy:                                   
+    restart: always
+    ports:
+      - "80:80"                            
+    logging:                               
+      driver: "json-file"
+      options:
+        max-size: "10m"
+  
+  app:                                     
+    restart: always
+    environment:
+      - APP_ENV=production                 
+      - APP_DEBUG=false                        
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+  
+  db:
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}  
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}            
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-laravel}   
+      MYSQL_USER: ${MYSQL_USER:-laravel}       
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+  
+volumes:
+  db_prod_data:                            
+    external: true 

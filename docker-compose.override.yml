@@ -1,0 +1,19 @@
+﻿services:
+  proxy:                                   
+    ports:
+      - "8080:80"                          
+                                           
+  app:                                     
+    volumes:
+      - ./laravel-app:/var/www/html       
+                                           
+    environment:                           
+      - APP_ENV=development
+      - APP_DEBUG=true  
+  db:                                      
+    ports:
+      - "3306:3306"                        
+  
+  phpmyadmin:                              
+    ports:
+      - "8082:80"
